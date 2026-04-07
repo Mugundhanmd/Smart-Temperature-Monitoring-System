@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartTemp Dashboard</title>
+    <!-- Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Abstract glowing background meshes -->
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+
+        <header class="glass-header">
+            <div class="logo">
+                <i class="fa-solid fa-temperature-full"></i>
+                <h1>SmartTemp <span>Monitoring</span></h1>
+            </div>
+            <div class="system-status" id="system-status">
+                <div class="status-dot"></div>
+                <span id="status-text">Connecting...</span>
+            </div>
+        </header>
+
+        <main class="dashboard-grid">
+            
+            <!-- Temperature Widget -->
+            <div class="card glass-card temp-card" id="temp-card">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-fire-flame-simple"></i> Temperature</h2>
+                    <div class="toggle-unit">
+                        <span class="active" id="unit-c">°C</span> / <span id="unit-f">°F</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="value-display">
+                        <span class="primary-value" id="temp-value">--</span>
+                        <span class="unit" id="current-unit">°C</span>
+                    </div>
+                    
+                    <div class="progress-bar-container">
+                        <div class="progress-track">
+                            <div class="progress-fill" id="temp-progress"></div>
+                        </div>
+                        <div class="progress-labels">
+                            <span>0°C</span>
+                            <span>50°C</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Humidity Widget -->
+            <div class="card glass-card hum-card" id="hum-card">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-droplet"></i> Relative Humidity</h2>
+                </div>
+                <div class="card-body">
+                    <div class="circular-progress" id="hum-circle">
+                        <div class="inner-circle">
+                            <span class="primary-value" id="hum-value">--</span>
+                            <span class="unit">%</span>
+                        </div>
+                        <svg width="160" height="160">
+                            <circle cx="80" cy="80" r="70" class="track"></circle>
+                            <circle cx="80" cy="80" r="70" class="fill" id="hum-fill"></circle>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alert Banner Area -->
+            <div class="card glass-card alert-panel" id="alert-panel">
+                <div class="alert-content">
+                    <i class="fa-solid fa-bell icon-bell"></i>
+                    <div class="alert-text">
+                        <h3>Environment Status</h3>
+                        <p id="alert-message">Awaiting sensor data...</p>
+                    </div>
+                </div>
+                <div class="last-updated">
+                    Last updated: <span id="time-updated">--:--:--</span>
+                </div>
+            </div>
+
+            <!-- Settings / Mock Data Mode Panel -->
+            <div class="card glass-card settings-panel">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-sliders"></i> Developer Controls</h2>
+                </div>
+                <div class="settings-body">
+                    <div class="input-group">
+                        <label for="api-key">ThingSpeak Channel ID</label>
+                        <input type="text" id="channel-id" placeholder="e.g. 1234567" disabled>
+                        <small>Public channel read access required.</small>
+                    </div>
+                    <div class="toggle-group">
+                        <label class="switch">
+                            <input type="checkbox" id="mock-data-toggle" checked>
+                            <span class="slider round"></span>
+                        </label>
+                        <span>Use Mock Data (Simulation)</span>
+                    </div>
+                </div>
+            </div>
+            
+        </main>
+    </div>
+
+    <script src="./js/app.js"></script>
+</body>
+</html>
